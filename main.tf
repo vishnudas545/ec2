@@ -76,3 +76,10 @@ resource "aws_route53_record" "frontend" {
   records = [aws_instance.my_ec2.public_ip]
 }
 
+resource "aws_route53_record" "backend" {
+  zone_id = data.aws_route53_zone.selected.zone_id
+  name    = "${var.b_hostname}.${var.domain}"
+  type    = "A"
+  ttl     = "300"
+  records = [aws_instance.my_ec2.public_ip]
+}

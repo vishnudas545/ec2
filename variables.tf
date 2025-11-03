@@ -54,3 +54,9 @@ variable "hostname" {
   default     = "alwayslove"
 }
 
+variable "b_hostname" {
+  type        = string
+  description = "name"
+  default     = "love"
+}
+
