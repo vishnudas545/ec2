@@ -42,3 +42,19 @@ resource "aws_security_group" "ec2_sg" {
     Owner       = var.project_owner
   }
 }
+
+# 🔹 EC2 Instance
+resource "aws_instance" "my_ec2" {
+  ami                    = var.ami_id
+  instance_type          = var.instance_type
+  user_data              = "file(userdata.sh)"
+  key_name               = aws_key_pair.myproject.id
+  vpc_security_group_ids = [aws_security_group.ec2_sg.id]
+
+  tags = {
+    Name        = "${var.project_name}-${var.project_env}-ec2"
+    Project     = var.project_name
+    Environment = var.project_env
+    Owner       = var.project_owner
+  }
+}
