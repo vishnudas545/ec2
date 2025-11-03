@@ -35,6 +35,15 @@ resource "aws_security_group" "ec2_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
+  ingress {
+    description = "Allow HTTPS"
+    from_port   = 8080
+    to_port     = 8080
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+
   tags = {
     Name        = "${var.project_name}-${var.project_env}-sg"
     Project     = var.project_name
@@ -58,3 +67,12 @@ resource "aws_instance" "my_ec2" {
     Owner       = var.project_owner
   }
 }
+
+resource "aws_route53_record" "frontend" {
+  zone_id = data.aws_route53_zone.selected.zone_id
+  name    = "${var.hostname}.${var.domain}"
+  type    = "A"
+  ttl     = "300"
+  records = [aws_instance.my_ec2.public_ip]
+}
+

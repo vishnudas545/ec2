@@ -47,3 +47,10 @@ variable "domain" {
   description = "name"
   default     = "vishnuwedspreksha.art"
 }
+
+variable "hostname" {
+  type        = string
+  description = "name"
+  default     = "alwayslove"
+}
+
